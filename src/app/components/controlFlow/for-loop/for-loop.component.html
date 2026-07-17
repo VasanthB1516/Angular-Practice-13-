@@ -1,0 +1,38 @@
+<p>for-loop works!</p>
+<h2>Student List</h2>
+
+@if (students.length > 0) {
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>SR NO</th>
+        <th>Name</th>
+        <th>Marks</th>
+        <th>Attendance</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (student of students; track student.id; let i = $index) {
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ student.name }}</td>
+          <td>{{ student.marks }}</td>
+          <td>{{ student.attendance }}%</td>
+          <td>
+            @if (student.marks >= 75 && student.attendance >= 85) {
+              <span class="badge bg-success">Excellent</span>
+            } @else if (student.marks >= 60) {
+              <span class="badge bg-warning text-dark">Average</span>
+            } @else {
+              <span class="badge bg-danger">Needs Improvement</span>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <div class="alert alert-info">No students available.</div>
+}

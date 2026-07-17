@@ -1,0 +1,26 @@
+<p>ng-if works!</p>
+
+<div class="row">
+    <div class="col-3">
+        <div class="bg-success p-3" *ngIf="divVisible">
+            DIV 1
+        </div>
+    </div>
+    <div class="col-3">
+        <div class="bg-primary p-3" *ngIf="number1==number2">
+            DIV2
+        </div>
+    </div>
+</div>
+<div class="row pt-2">
+    <div class="col-3 text-center">
+        <button class="btn btn-danger" (click)="hideDiv()">HIDE</button>
+        <button class="btn btn-success mx-3" (click)="showDiv()">SHOW</button>
+    </div>
+    <div class="col-3">
+        <input type="text" [(ngModel)]="number1" style="border:1px solid black">
+        <input type="text" [(ngModel)]="number2" style="border:1px solid black">
+    </div>
+</div>
+ 
+

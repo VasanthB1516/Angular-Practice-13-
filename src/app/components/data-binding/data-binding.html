@@ -1,0 +1,51 @@
+<h1>data-binding works!</h1>
+
+<div class="row">
+    <div class="col-6">
+        1. Interpolation
+        <p>{{firstName}}</p>
+        <div class="col-7">
+            <p>{{rollNo}}</p>
+        </div>
+    </div>
+    <div class="col-6">
+        2. Property data-binding <br>
+        <input type="text" style="border-color: black;" [value]="firstName" name="" id=""/>
+        <br>
+        <input type="text" [placeholder]="myPlaceholder" /> <br>
+        <div [className]="myDivClassName" style="height: 100px; width: 100px;">
+
+        </div>
+    </div>   
+</div>
+<div class="row ">
+    <div class="col-3">
+        <button btn btn-success (click)="welcomeMessage()">Click</button>
+    </div>
+    <div class="col-3">
+        <select (change)="onCityChange()" name="" id="">
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Pune">Pune</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Kochi">Kochi</option>
+        </select>
+    </div>
+</div> 
+<div class="row">
+    <div class="col-3">
+        <input type="text" [(ngModel)]="firstName">
+    </div>
+    <div class="col-3">
+        <select [(ngModel)]="selectedCity" name="" id="">
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Pune">Pune</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Kochi">Kochi</option>
+        </select>
+        {{selectedCity}}
+    </div>
+</div>

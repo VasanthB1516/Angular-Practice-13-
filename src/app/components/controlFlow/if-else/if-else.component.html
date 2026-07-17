@@ -1,0 +1,24 @@
+<p>if-else works!</p>
+<h2>Login Status</h2>
+
+@if (isLoggedIn) {
+  <div class="alert alert-success">
+    <h4>Welcome, {{ userName }}</h4>
+    @if (role === 'admin') {
+      <p>You have admin access.</p>
+    } @else if (role === 'editor') {
+      <p>You have editor access.</p>
+    } @else {
+      <p>You have basic access.</p>
+    }
+    @if (accountActive) {
+      <p>Your account is active.</p>
+    } @else {
+      <p>Your account is blocked.</p>
+    }
+  </div>
+} @else {
+  <div class="alert alert-warning">
+    <p>Please log in to continue.</p>
+  </div>
+}

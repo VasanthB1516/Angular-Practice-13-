@@ -1,0 +1,13 @@
+<h2>I'M {{userName}}</h2>
+<p>my-first-component works!</p>
+<p>{{appName}}</p>
+<h3>Property Binding</h3>
+<img [src]="imageURL" alt="Property Binding" width="220px" >
+<h3>Event Binding</h3>
+<button (click)="showMessage()">Click Me</button>
+<h3>Two Way Data Binding</h3>
+<form action="">
+    <label for="">Enter the name:</label>
+    <input type="text" [(ngModel)] = "fullName" [ngModelOptions]="{standalone:true}">
+    <p>{{fullName}}</p>
+</form>

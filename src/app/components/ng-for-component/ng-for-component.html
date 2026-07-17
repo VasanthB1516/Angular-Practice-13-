@@ -1,0 +1,42 @@
+<p>ng-for-component works!</p>
+<div class="row">
+    <div class="col-2">
+        <ul>
+            <li *ngFor="let city of cityList">{{city}}</li>
+        </ul>
+    </div>
+    <div class="col-3">
+        <button *ngFor="let cityName of cityList">{{cityName}}</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-3">
+        <select  name="" id="" (change)="updateEmp($any($event.target).value)">
+            <option *ngFor="let emp of employeeArray; trackBy:trackByEmp"; [value]="emp.empId" ; >{{emp.name}} </option>
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-5">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Designation</th>
+                <th>Department</th>
+                <th>Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let emp of employeeArray; let empId=index">
+                    <td>{{empId}}</td>
+                    <td>{{emp.name}}</td>
+                    <td>{{emp.designation}}</td>
+                    <td>{{emp.department}}</td>
+                    <td>{{emp.salary}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

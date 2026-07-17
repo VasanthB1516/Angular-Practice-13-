@@ -1,0 +1,50 @@
+<p>switch-case works!</p>
+<div class="toolbar">
+  <button (click)="changeRole('admin')">Admin</button>
+  <button (click)="changeRole('editor')">Editor</button>
+  <button (click)="changeRole('viewer')">Viewer</button>
+  <button (click)="changeRole('guest')">Guest</button>
+</div>
+
+@switch (userRole) {
+  @case ('admin') {
+    <section class="card admin">
+      <h2>Welcome, {{ user.name }}!</h2>
+      <p>Role: {{ roleLabel(userRole) }}</p>
+      <ul>
+        <li>Published posts: {{ user.postsPublished }}</li>
+        <li>Pending reviews: {{ user.pendingReviews }}</li>
+        <li>Notifications: {{ user.notifications }}</li>
+      </ul>
+      <p>You can manage users, content, and settings.</p>
+    </section>
+  }
+
+  @case ('editor') {
+    <section class="card editor">
+      <h2>Hello, {{ user.name }}</h2>
+      <p>Role: {{ roleLabel(userRole) }}</p>
+      <ul>
+        <li>Drafts to review: 8</li>
+        <li>Assigned articles: 4</li>
+        <li>Last login: {{ user.lastLogin }}</li>
+      </ul>
+      <p>You can edit and publish assigned content.</p>
+    </section>
+  }
+
+  @case ('viewer') {
+    <section class="card viewer">
+      <h2>Hi, {{ user.name }}</h2>
+      <p>Role: {{ roleLabel(userRole) }}</p>
+      <p>You can browse content, but cannot modify anything.</p>
+    </section>
+  }
+
+  @default {
+    <section class="card guest">
+      <h2>Welcome, Guest</h2>
+      <p>Please sign in to access more features.</p>
+    </section>
+  }
+}

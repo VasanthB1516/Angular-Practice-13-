@@ -1,0 +1,18 @@
+<p>ng-style works!</p>
+<div class="row">
+  <div
+    class="col-3"
+    [ngStyle]="{
+        'background-color': bgColor,
+        'color': textColor,
+        'width': width,
+        'height': height,
+        'font-size': fontSize,
+        'text-align': 'center',
+        'line-height': height,
+        'border': '2px solid black'
+    }"
+  ></div>
+</div>
+<br />
+  <button class="btn btn-primary" (click)="changeStyle()">Change Style</button>

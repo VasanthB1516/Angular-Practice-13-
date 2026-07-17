@@ -1,0 +1,11 @@
+<p>ng-class works!</p>
+<div class="row">
+    <div class="col-3" style="height: 100px; width: 100px;" [ngClass]="divBgColor">DIV1</div>
+    <div class="col-3" style="height: 100px; width: 100px;" [ngClass]="div2Color">DIV2</div>
+</div>
+
+<div class="row">
+    <div class="col-3">
+        <button  [ngClass]="btnColor" (click)="changeColor()" >NgClass</button>
+    </div>
+</div>
